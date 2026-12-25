@@ -4,13 +4,34 @@ import string
 
 print("===== PASSWORD GENERATOR =====")
 
-length = int(input("Enter password length: "))
 
-use_uppercase = input("Include uppercase letters? (yes/no): ").lower()
-use_lowercase = input("Include lowercase letters? (yes/no): ").lower()
-use_digits = input("Include numbers? (yes/no): ").lower()
-use_symbols = input("Include special characters? (yes/no): ").lower()
+# Function to validate yes/no choices
+def get_choice(message):
+    choice = input(message).lower()
 
+    while choice not in ["yes", "no"]:
+        print("Invalid input! Enter yes or no.")
+        choice = input(message).lower()
+
+    return choice
+
+
+# Get password length
+try:
+    length = int(input("Enter password length: "))
+except ValueError:
+    print("Please enter a valid number.")
+    exit()
+
+
+# Get user preferences
+use_uppercase = get_choice("Include uppercase letters? (yes/no): ")
+use_lowercase = get_choice("Include lowercase letters? (yes/no): ")
+use_digits = get_choice("Include numbers? (yes/no): ")
+use_symbols = get_choice("Include special characters? (yes/no): ")
+
+
+# Create character pool
 characters = ""
 password = []
 
@@ -30,6 +51,8 @@ if use_symbols == "yes":
     characters += string.punctuation
     password.append(secrets.choice(string.punctuation))
 
+
+# Validate password length and preferences
 if length <= 0:
     print("Please enter a valid password length.")
 
@@ -40,11 +63,14 @@ elif length < len(password):
     print("Error: Password length is too short!")
 
 else:
+    # Fill remaining password length
     for i in range(length - len(password)):
         password.append(secrets.choice(characters))
 
+    # Shuffle password characters
     secrets.SystemRandom().shuffle(password)
 
+    # Convert list into string
     final_password = "".join(password)
 
     print("\nYour generated password is:", final_password)
